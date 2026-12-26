@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-obsidian: #0E1011;
+  --color-graphite: #141617;
+  --color-rail: #191C1E;
+  --color-surface: #1E2224;
+  --color-surface-elevated: #232729;
+  --color-surface-hover: #2C3134;
+  --color-bone: #F0F1E9;
+  --color-mist: #A5AEAE;
+  --color-muted: #707979;
+  --color-citron: #D5DA95;
+  --color-citron-bright: #E4E8AE;
+  --color-citron-dim: #BFC57B;
+  --color-emerald-ok: #67D196;
+  --color-sky-info: #7EB6E8;
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #0E1011;
+  --bg-base: #141617;
+  --bg-surface: #1A1D1F;
+  --bg-surface-2: #222628;
+  --border-hairline: rgba(240, 241, 233, 0.08);
+  --border-strong: rgba(240, 241, 233, 0.14);
+  --text-primary: #F0F1E9;
+  --text-secondary: #9EA8A8;
+  --text-muted: #6C7575;
+  --accent-citron: #D5DA95;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-void);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle dot-matrix grid inspired by Nothing industrial precision */
+.dot-grid {
+  background-image: radial-gradient(rgba(240, 241, 233, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dot-grid-fine {
+  background-image: radial-gradient(rgba(213, 218, 149, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Glass hairline cards */
+.nexus-card {
+  background: linear-gradient(180deg, rgba(28, 32, 34, 0.72) 0%, rgba(19, 22, 23, 0.84) 100%);
+  border: 1px solid rgba(240, 241, 233, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nexus-card-hover {
+  transition: border-color 260ms ease, background-color 260ms ease, transform 260ms ease;
+}
+
+.nexus-card-hover:hover {
+  border-color: rgba(213, 218, 149, 0.24);
+}
+
+.nexus-pill-glow {
+  box-shadow: 0 0 0 1px rgba(213, 218, 149, 0.28), 0 8px 30px -10px rgba(213, 218, 149, 0.32);
+}
+
+.citron-text-gradient {
+  background: linear-gradient(135deg, #F0F1E9 0%, #F0F1E9 48%, #D5DA95 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle horizontal marquee */
+@keyframes nexus-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: nexus-marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1011;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C3134;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3D4447;
+}
